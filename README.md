@@ -13,6 +13,8 @@ The frozen model was scored once on 794 test images never used during developmen
 
 A local [Streamlit app](#reviewer-app) lets you upload crops, review the ranked queue, open each image enlarged and download the results as CSV.
 
+![Reviewer app: the ranked queue after uploading the 47-file validation demo folder](docs/images/app_queue.png)
+
 ## Project layout
 
 ```text
@@ -52,6 +54,7 @@ A local [Streamlit app](#reviewer-app) lets you upload crops, review the ranked 
 │   ├── baseline_v3/, cnn_e60_v3/   Split-v3 models
 │   ├── baseline_split_v1/          Previous baseline and split, kept for comparison
 │   └── release/                    Frozen releases (r1-baseline_v3) and LATEST.json
+├── docs/images/                    App screenshots used in this README
 ├── reports/                        EDA, galleries, validation results; v3/ for the revised split, v3/final_test/ for the test evaluation
 └── tests/                          Split, preprocessing, inference, baseline and CNN checks
 ```
@@ -222,6 +225,8 @@ The app loads the release named in `artifacts/release/LATEST.json` (r1-baseline_
 - **Download:** the CSV is byte-for-byte the file `python -m src.predict` writes.
 - **Top 20 vs threshold:** "Top 20" is a fixed-size shortlist of the first 20 rows. "Above the review threshold" means score >= 0.15863836880606363, and how many crops pass varies from batch to batch.
 - **Demo:** the sidebar option "Demo folder (validation crops)" loads `data/demo_crops_v3`.
+
+![Opening a crop: the original image enlarged with nearest-neighbour interpolation, with its rank, inspection priority and review flag](docs/images/app_crop.png)
 
 `scripts/make_demo_folder.py` never deletes a folder tree. It replaces only files it wrote before, which are listed in `.demo_manifest.json`. If `--out` holds anything else, it stops and changes nothing.
 
