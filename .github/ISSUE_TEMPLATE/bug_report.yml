@@ -1,0 +1,76 @@
+name: Bug report
+description: Something doesn't work as described in the README.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please don't attach dataset images; give the image ID instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Part of the project
+      options:
+        - Data audit, splits or duplicate review
+        - Preprocessing or features
+        - Baseline or CNN training
+        - Batch scorer (python -m src.predict)
+        - Threshold selection or release (src.evaluate)
+        - Final evaluation (src.final_eval)
+        - Reviewer app (Streamlit)
+        - Tests or GitHub Actions
+        - README or other docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      description: The exact command, copied from your terminal.
+      render: powershell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the full error message or traceback.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: image_id
+    attributes:
+      label: Image ID (if the problem is about a specific crop)
+      placeholder: "e.g. 1706"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "e.g. Windows 11, Ubuntu 24.04, macOS 15"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "e.g. 3.11.9"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues for this problem.
+          required: true
+        - label: I have not attached dataset images.
+          required: true
