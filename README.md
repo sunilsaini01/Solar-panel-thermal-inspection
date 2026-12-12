@@ -68,20 +68,24 @@ This project turns those images into a **review queue**:
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     classDef data fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
     classDef step fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
     classDef gate fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
     classDef out fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#064e3b
 
-    Raw[("Raptor Maps crops<br>20,000 thermal images")]:::data --> Audit["Audit and<br>duplicate review"]:::step
-    Audit --> Split["Duplicate-aware split v3<br>train / validation / test"]:::step
-    Split --> Feat["52 thermal features<br>+ training-only stats"]:::step
-    Feat --> Train["Gradient boosting<br>(CNN for comparison)"]:::step
-    Train --> Thr["Threshold rule on validation<br>freeze release r1"]:::gate
-    Thr --> Test["Test set scored once<br>three cohorts"]:::gate
-    Thr --> CLI["Batch scorer<br>folder to ranked CSV"]:::out
-    Thr --> App["Streamlit reviewer<br>same scoring code"]:::out
+    Raw[("Raptor Maps crops<br>20,000 thermal images")]:::data
+    Prep["Audit, duplicate review<br>split v3: train / val / test"]:::step
+    Model["52 thermal features<br>gradient boosting<br>(CNN compared)"]:::step
+    Release["Threshold rule<br>on validation<br>freeze release r1"]:::gate
+    Test["Test set<br>scored once"]:::gate
+    CLI["Batch scorer<br>ranked CSV"]:::out
+    App["Streamlit<br>reviewer"]:::out
+
+    Raw --> Prep --> Model --> Release
+    Release --> Test
+    Release --> CLI
+    Release --> App
 ```
 
 **In short:**
