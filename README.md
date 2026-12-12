@@ -7,7 +7,11 @@
 [![Streamlit 1.68](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Last commit](https://img.shields.io/github/last-commit/sunilsaini01/Solar-panel-thermal-inspection)](https://github.com/sunilsaini01/Solar-panel-thermal-inspection/commits/main)
 
-This project will rank thermal images of individual photovoltaic modules for a technician to review. The first model will answer a binary question for each crop and rank the queue by anomaly score. The review metric is the number of genuine anomalies among the first 20 images.
+This project ranks thermal (infrared) images of individual solar PV modules so a technician can review the likeliest faults first. Each crop (24 px wide × 40 px high) gets an anomaly score: the queue is sorted by that score, and a crop is flagged for review when it reaches a threshold fixed in advance on validation data. The model is a gradient-boosting classifier on 52 hand-crafted thermal features; a small CNN was trained for comparison.
+
+The frozen model was scored once on 794 test images never used during development. Every one of the 20 highest-ranked crops was a real fault, and at the review threshold it caught about 90% of faults (350 of 390) with 12 false alerts per 100 normal modules (AP 0.963). Recall is lower for Hot-Spot, Offline-Module and Shadowing faults. The test set is about half faults, far more than a real inspection would see, so expect more false alerts per batch in the field. Details are in the [model card](reports/v3/final_test/model_card.md).
+
+A local [Streamlit app](#reviewer-app) lets you upload crops, review the ranked queue, open each image enlarged and download the results as CSV.
 
 ## Project layout
 
