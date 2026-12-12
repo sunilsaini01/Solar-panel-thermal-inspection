@@ -244,3 +244,8 @@ Earlier versions are kept for comparison:
 1. Decide the label conflicts and review the 27 pending pairs.
 2. The test set is now spent for r1. A claim about other plants, cameras or field prevalence needs a labelled sample from a new inspection site (see `reports/v3/final_test/model_card.md`).
 3. Try the reviewer with a technician on real batches and collect their feedback on the queue and the threshold.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
+The Raptor Maps InfraredSolarModules dataset is not included and is not covered by this license. It stays under its publisher's terms, and that includes the example crops shown in `reports/`.
