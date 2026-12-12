@@ -1,0 +1,48 @@
+image_id,file_name,anomaly_score,review_flag,model_version,status
+5949,5949.jpg,0.9999999998189539,,baseline-hgb_all-20261211,ok
+7122,7122.jpg,0.9999999971939886,,baseline-hgb_all-20261211,ok
+2477,2477.jpg,0.9999999580621313,,baseline-hgb_all-20261211,ok
+7727,7727.jpg,0.9999998357897445,,baseline-hgb_all-20261211,ok
+7798,7798.jpg,0.9999997804097154,,baseline-hgb_all-20261211,ok
+1917,1917.jpg,0.9999997281955902,,baseline-hgb_all-20261211,ok
+4439,4439.jpg,0.9999994493005295,,baseline-hgb_all-20261211,ok
+8386,8386.jpg,0.9999989055225134,,baseline-hgb_all-20261211,ok
+9745,9745.jpg,0.9999987535104519,,baseline-hgb_all-20261211,ok
+9974,9974.jpg,0.9999949090591006,,baseline-hgb_all-20261211,ok
+9632,9632.jpg,0.999993483867796,,baseline-hgb_all-20261211,ok
+6914,6914.jpg,0.9999929387706058,,baseline-hgb_all-20261211,ok
+6192,6192.jpg,0.9999892440793038,,baseline-hgb_all-20261211,ok
+rot_6192,rot_6192.png,0.9999892440793038,,baseline-hgb_all-20261211,ok
+8088,8088.jpg,0.9999792521699165,,baseline-hgb_all-20261211,ok
+1627,1627.jpg,0.9999743123110424,,baseline-hgb_all-20261211,ok
+2930,2930.jpg,0.9999730886618536,,baseline-hgb_all-20261211,ok
+6912,6912.jpg,0.9999697726018465,,baseline-hgb_all-20261211,ok
+4845,4845.jpg,0.9999551663433086,,baseline-hgb_all-20261211,ok
+2759,2759.jpg,0.9998573693742137,,baseline-hgb_all-20261211,ok
+6144,6144.jpg,0.9996561179541172,,baseline-hgb_all-20261211,ok
+19562,19562.jpg,0.9849659331109473,,baseline-hgb_all-20261211,ok
+1880,1880.jpg,0.984156261615157,,baseline-hgb_all-20261211,ok
+13302,13302.jpg,0.9630106306646525,,baseline-hgb_all-20261211,ok
+2260,2260.jpg,0.9334411277009567,,baseline-hgb_all-20261211,ok
+5086,5086.jpg,0.8189286063925717,,baseline-hgb_all-20261211,ok
+7283,7283.jpg,0.6427970080281908,,baseline-hgb_all-20261211,ok
+6807,6807.jpg,0.35080390868989386,,baseline-hgb_all-20261211,ok
+12030,12030.jpg,0.30676465693000776,,baseline-hgb_all-20261211,ok
+3148,3148.jpg,0.06652420868489398,,baseline-hgb_all-20261211,ok
+12442,12442.jpg,0.05232025561150986,,baseline-hgb_all-20261211,ok
+18005,18005.jpg,0.008329988823618779,,baseline-hgb_all-20261211,ok
+3243,3243.jpg,0.005750318584476421,,baseline-hgb_all-20261211,ok
+3243_copy,3243_copy.png,0.005750318584476421,,baseline-hgb_all-20261211,ok
+12764,12764.jpg,0.0003681416366623489,,baseline-hgb_all-20261211,ok
+16808,16808.jpg,0.0003246059520695218,,baseline-hgb_all-20261211,ok
+1416,1416.jpg,0.00016349335038253038,,baseline-hgb_all-20261211,ok
+17095,17095.jpg,7.101144491080945e-05,,baseline-hgb_all-20261211,ok
+13390,13390.jpg,7.018710837163031e-05,,baseline-hgb_all-20261211,ok
+16667,16667.jpg,8.889612949675707e-06,,baseline-hgb_all-20261211,ok
+11511,11511.jpg,4.923572618131542e-06,,baseline-hgb_all-20261211,ok
+11991,11991.jpg,3.249579844982712e-09,,baseline-hgb_all-20261211,ok
+corrupt,corrupt.jpg,,,baseline-hgb_all-20261211,decode_error: Cannot decode image: not a recognised image file
+empty,empty.jpg,,,baseline-hgb_all-20261211,decode_error: Cannot decode image: not a recognised image file
+notes,notes.txt,,,baseline-hgb_all-20261211,decode_error: Cannot decode image: not a recognised image file
+truncated,truncated.jpg,,,baseline-hgb_all-20261211,decode_error: Cannot decode image: Truncated File Read
+wrong_size,wrong_size.png,,,baseline-hgb_all-20261211,"wrong_size: Expected 24x40 px, got 64x64"
