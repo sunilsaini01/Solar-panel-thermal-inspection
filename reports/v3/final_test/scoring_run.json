@@ -1,0 +1,12 @@
+{
+  "scored_utc": "2026-12-12T04:17:00+00:00",
+  "n_scored": 3992,
+  "scoring_path": "src.predict.load_bundle + src.predict.score_sources (same code as python -m src.predict)",
+  "release_id": "r1-baseline_v3",
+  "model_version": "release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947",
+  "threshold_repr": "0.15863836880606363",
+  "weights_sha256": "68ce3de7a9475f4b85f89949ad4a8dbae574b1916629e8cf3bdb9cba5dcd7430",
+  "split_sha256": "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec",
+  "cohorts_csv_sha256": "ec0a738fcc480b75f74b4e2cda2d90f05d4c4cfaf347f7f5887fddc6c27b8427",
+  "predictions_sha256": "2faaeccca9f289bb6ec85ab66befc86acc2b99be91d52931501d026f3c9d0c3e"
+}

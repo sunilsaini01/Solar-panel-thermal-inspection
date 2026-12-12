@@ -1,0 +1,501 @@
+{
+  "release": {
+    "release_dir": "artifacts/release/r1-baseline_v3",
+    "release_id": "r1-baseline_v3",
+    "model_version": "release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947",
+    "threshold": 0.15863836880606363,
+    "threshold_repr": "0.15863836880606363",
+    "selection_rule": "Highest precision among thresholds with anomaly recall >= 0.9; ties broken by higher recall, then higher threshold. Candidate thresholds are the distinct validation scores; flag = score >= threshold.",
+    "weights_sha256": "68ce3de7a9475f4b85f89949ad4a8dbae574b1916629e8cf3bdb9cba5dcd7430",
+    "split_path": "data/processed/split_v3/splits.csv",
+    "split_sha256": "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec",
+    "checks": {
+      "latest_points_here": true,
+      "weights_sha_matches_release": true,
+      "weights_sha_matches_bundle": true,
+      "split_sha_matches_release": true,
+      "threshold_matches": true,
+      "model_version_matches": true
+    },
+    "pass": true
+  },
+  "scoring_run": {
+    "scored_utc": "2026-12-12T04:17:00+00:00",
+    "n_scored": 3992,
+    "scoring_path": "src.predict.load_bundle + src.predict.score_sources (same code as python -m src.predict)",
+    "release_id": "r1-baseline_v3",
+    "model_version": "release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947",
+    "threshold_repr": "0.15863836880606363",
+    "weights_sha256": "68ce3de7a9475f4b85f89949ad4a8dbae574b1916629e8cf3bdb9cba5dcd7430",
+    "split_sha256": "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec",
+    "cohorts_csv_sha256": "ec0a738fcc480b75f74b4e2cda2d90f05d4c4cfaf347f7f5887fddc6c27b8427",
+    "predictions_sha256": "2faaeccca9f289bb6ec85ab66befc86acc2b99be91d52931501d026f3c9d0c3e"
+  },
+  "cohorts": {
+    "primary": {
+      "n": 794,
+      "anomalies": 390,
+      "normal": 404,
+      "average_precision": 0.9632020251746134,
+      "roc_auc": 0.9573813150545825,
+      "anomalies_in_top_20": 20,
+      "k": 20,
+      "threshold": 0.15863836880606363,
+      "tp": 350,
+      "fp": 49,
+      "tn": 355,
+      "fn": 40,
+      "precision": 0.8771929824561403,
+      "recall": 0.8974358974358975,
+      "specificity": 0.8787128712871287,
+      "false_alerts_per_100_normal": 12.128712871287128,
+      "flagged": 399,
+      "precision_ci95": [
+        0.8413432873627145,
+        0.905848661035862
+      ],
+      "recall_ci95": [
+        0.8633458519512323,
+        0.9237726241061472
+      ],
+      "false_alerts_per_100_normal_ci95": [
+        9.297009090687352,
+        15.673861953365046
+      ],
+      "recall_by_label": {
+        "Cell": {
+          "detected": 67,
+          "total": 75,
+          "recall": 0.8933333333333333,
+          "recall_ci95": [
+            0.8033843735268642,
+            0.9449515303614384
+          ],
+          "small_count": false
+        },
+        "Cell-Multi": {
+          "detected": 47,
+          "total": 48,
+          "recall": 0.9791666666666666,
+          "recall_ci95": [
+            0.8910053086246883,
+            0.9963129840206002
+          ],
+          "small_count": false
+        },
+        "Cracking": {
+          "detected": 33,
+          "total": 33,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.8957265699643882,
+            1.0
+          ],
+          "small_count": false
+        },
+        "Diode": {
+          "detected": 54,
+          "total": 55,
+          "recall": 0.9818181818181818,
+          "recall_ci95": [
+            0.9039399953951678,
+            0.9967833024077472
+          ],
+          "small_count": false
+        },
+        "Diode-Multi": {
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ],
+          "small_count": true
+        },
+        "Hot-Spot": {
+          "detected": 8,
+          "total": 15,
+          "recall": 0.5333333333333333,
+          "recall_ci95": [
+            0.3011663015105079,
+            0.7519077474025355
+          ],
+          "small_count": true
+        },
+        "Hot-Spot-Multi": {
+          "detected": 8,
+          "total": 8,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.6755843804891231,
+            1.0
+          ],
+          "small_count": true
+        },
+        "Offline-Module": {
+          "detected": 30,
+          "total": 39,
+          "recall": 0.7692307692307693,
+          "recall_ci95": [
+            0.6166343954261704,
+            0.8735433757121625
+          ],
+          "small_count": false
+        },
+        "Shadowing": {
+          "detected": 33,
+          "total": 42,
+          "recall": 0.7857142857142857,
+          "recall_ci95": [
+            0.6405986210195627,
+            0.8829433146894876
+          ],
+          "small_count": false
+        },
+        "Soiling": {
+          "detected": 3,
+          "total": 3,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.43849391955098227,
+            1.0
+          ],
+          "small_count": true
+        },
+        "Vegetation": {
+          "detected": 61,
+          "total": 66,
+          "recall": 0.9242424242424242,
+          "recall_ci95": [
+            0.834605945487485,
+            0.9672084459353918
+          ],
+          "small_count": false
+        }
+      }
+    },
+    "secondary": {
+      "n": 3992,
+      "anomalies": 1993,
+      "normal": 1999,
+      "average_precision": 0.9606752731234864,
+      "roc_auc": 0.9557106701870755,
+      "anomalies_in_top_20": 20,
+      "k": 20,
+      "threshold": 0.15863836880606363,
+      "tp": 1803,
+      "fp": 247,
+      "tn": 1752,
+      "fn": 190,
+      "precision": 0.8795121951219512,
+      "recall": 0.904666332162569,
+      "specificity": 0.8764382191095548,
+      "false_alerts_per_100_normal": 12.356178089044523,
+      "flagged": 2050,
+      "precision_ci95": [
+        0.8647056719834029,
+        0.8928990040539312
+      ],
+      "recall_ci95": [
+        0.8909832542543068,
+        0.9167923850352593
+      ],
+      "false_alerts_per_100_normal_ci95": [
+        10.98533691266911,
+        13.871426597735306
+      ],
+      "recall_by_label": {
+        "Cell": {
+          "detected": 340,
+          "total": 375,
+          "recall": 0.9066666666666666,
+          "recall_ci95": [
+            0.8729606962489087,
+            0.9321251232598251
+          ],
+          "small_count": false
+        },
+        "Cell-Multi": {
+          "detected": 251,
+          "total": 257,
+          "recall": 0.9766536964980544,
+          "recall_ci95": [
+            0.9500099434908721,
+            0.9892574126363712
+          ],
+          "small_count": false
+        },
+        "Cracking": {
+          "detected": 187,
+          "total": 188,
+          "recall": 0.9946808510638298,
+          "recall_ci95": [
+            0.9704894327794852,
+            0.9990604458704012
+          ],
+          "small_count": false
+        },
+        "Diode": {
+          "detected": 287,
+          "total": 298,
+          "recall": 0.9630872483221476,
+          "recall_ci95": [
+            0.9351210234864533,
+            0.979265860230039
+          ],
+          "small_count": false
+        },
+        "Diode-Multi": {
+          "detected": 33,
+          "total": 35,
+          "recall": 0.9428571428571428,
+          "recall_ci95": [
+            0.8139261926062996,
+            0.984187170385956
+          ],
+          "small_count": false
+        },
+        "Hot-Spot": {
+          "detected": 34,
+          "total": 50,
+          "recall": 0.68,
+          "recall_ci95": [
+            0.5418944286372394,
+            0.792419559060006
+          ],
+          "small_count": false
+        },
+        "Hot-Spot-Multi": {
+          "detected": 44,
+          "total": 49,
+          "recall": 0.8979591836734694,
+          "recall_ci95": [
+            0.7824337583502992,
+            0.9556211075129601
+          ],
+          "small_count": false
+        },
+        "Offline-Module": {
+          "detected": 121,
+          "total": 164,
+          "recall": 0.7378048780487805,
+          "recall_ci95": [
+            0.6655986999144536,
+            0.7991251826033487
+          ],
+          "small_count": false
+        },
+        "Shadowing": {
+          "detected": 167,
+          "total": 209,
+          "recall": 0.7990430622009569,
+          "recall_ci95": [
+            0.7395407450414662,
+            0.8477504611888949
+          ],
+          "small_count": false
+        },
+        "Soiling": {
+          "detected": 40,
+          "total": 41,
+          "recall": 0.975609756097561,
+          "recall_ci95": [
+            0.8740465298832192,
+            0.9956815797292835
+          ],
+          "small_count": false
+        },
+        "Vegetation": {
+          "detected": 299,
+          "total": 327,
+          "recall": 0.9143730886850153,
+          "recall_ci95": [
+            0.8790282882636042,
+            0.9400948208012776
+          ],
+          "small_count": false
+        }
+      }
+    },
+    "sensitivity": {
+      "n": 787,
+      "anomalies": 390,
+      "normal": 397,
+      "average_precision": 0.9633275494466775,
+      "roc_auc": 0.956939869534328,
+      "anomalies_in_top_20": 20,
+      "k": 20,
+      "threshold": 0.15863836880606363,
+      "tp": 350,
+      "fp": 49,
+      "tn": 348,
+      "fn": 40,
+      "precision": 0.8771929824561403,
+      "recall": 0.8974358974358975,
+      "specificity": 0.8765743073047859,
+      "false_alerts_per_100_normal": 12.34256926952141,
+      "flagged": 399,
+      "precision_ci95": [
+        0.8413432873627145,
+        0.905848661035862
+      ],
+      "recall_ci95": [
+        0.8633458519512323,
+        0.9237726241061472
+      ],
+      "false_alerts_per_100_normal_ci95": [
+        9.463228986728646,
+        15.943714803536635
+      ],
+      "recall_by_label": {
+        "Cell": {
+          "detected": 67,
+          "total": 75,
+          "recall": 0.8933333333333333,
+          "recall_ci95": [
+            0.8033843735268642,
+            0.9449515303614384
+          ],
+          "small_count": false
+        },
+        "Cell-Multi": {
+          "detected": 47,
+          "total": 48,
+          "recall": 0.9791666666666666,
+          "recall_ci95": [
+            0.8910053086246883,
+            0.9963129840206002
+          ],
+          "small_count": false
+        },
+        "Cracking": {
+          "detected": 33,
+          "total": 33,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.8957265699643882,
+            1.0
+          ],
+          "small_count": false
+        },
+        "Diode": {
+          "detected": 54,
+          "total": 55,
+          "recall": 0.9818181818181818,
+          "recall_ci95": [
+            0.9039399953951678,
+            0.9967833024077472
+          ],
+          "small_count": false
+        },
+        "Diode-Multi": {
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ],
+          "small_count": true
+        },
+        "Hot-Spot": {
+          "detected": 8,
+          "total": 15,
+          "recall": 0.5333333333333333,
+          "recall_ci95": [
+            0.3011663015105079,
+            0.7519077474025355
+          ],
+          "small_count": true
+        },
+        "Hot-Spot-Multi": {
+          "detected": 8,
+          "total": 8,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.6755843804891231,
+            1.0
+          ],
+          "small_count": true
+        },
+        "Offline-Module": {
+          "detected": 30,
+          "total": 39,
+          "recall": 0.7692307692307693,
+          "recall_ci95": [
+            0.6166343954261704,
+            0.8735433757121625
+          ],
+          "small_count": false
+        },
+        "Shadowing": {
+          "detected": 33,
+          "total": 42,
+          "recall": 0.7857142857142857,
+          "recall_ci95": [
+            0.6405986210195627,
+            0.8829433146894876
+          ],
+          "small_count": false
+        },
+        "Soiling": {
+          "detected": 3,
+          "total": 3,
+          "recall": 1.0,
+          "recall_ci95": [
+            0.43849391955098227,
+            1.0
+          ],
+          "small_count": true
+        },
+        "Vegetation": {
+          "detected": 61,
+          "total": 66,
+          "recall": 0.9242424242424242,
+          "recall_ci95": [
+            0.834605945487485,
+            0.9672084459353918
+          ],
+          "small_count": false
+        }
+      }
+    }
+  },
+  "validation_reference": {
+    "n": 3992,
+    "average_precision": 0.9634470466936644,
+    "roc_auc": 0.9561343642217496,
+    "anomalies_in_top_20": 20,
+    "k": 20,
+    "tp": 1795,
+    "fp": 235,
+    "tn": 1764,
+    "fn": 198,
+    "precision": 0.8842364532019704,
+    "recall": 0.9006522829904666,
+    "false_alerts_per_100_normal": 11.755877938969485
+  },
+  "gallery": {
+    "false_alerts": [
+      "14511",
+      "15590",
+      "11955",
+      "13071",
+      "14052",
+      "16418",
+      "16693",
+      "14864"
+    ],
+    "missed_faults": [
+      "3477",
+      "2744",
+      "3815",
+      "4990",
+      "6844",
+      "729",
+      "3506",
+      "124"
+    ]
+  }
+}

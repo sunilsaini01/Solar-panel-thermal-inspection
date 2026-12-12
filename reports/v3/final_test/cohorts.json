@@ -1,0 +1,113 @@
+{
+  "created_utc": "2026-12-12T04:16:53+00:00",
+  "sources": {
+    "splits": {
+      "path": "data/processed/split_v3/splits.csv",
+      "sha256": "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec"
+    },
+    "test_overlap": {
+      "path": "reports/v3/test_overlap.csv",
+      "sha256": "56e5693d880df082fd9764ba7cce32a828b11aac3d209c8a7dc76ca82d1d4e13"
+    }
+  },
+  "cohorts": {
+    "primary": {
+      "definition": "Current (split v3) test images that were in the test partition of both split v1 and split v2, i.e. never assigned to any earlier training or validation set (never_in_development).",
+      "n": 794,
+      "anomalies": 390,
+      "normal": 404,
+      "by_label": {
+        "Cell": 75,
+        "Cell-Multi": 48,
+        "Cracking": 33,
+        "Diode": 55,
+        "Diode-Multi": 6,
+        "Hot-Spot": 15,
+        "Hot-Spot-Multi": 8,
+        "No-Anomaly": 404,
+        "Offline-Module": 39,
+        "Shadowing": 42,
+        "Soiling": 3,
+        "Vegetation": 66
+      }
+    },
+    "secondary": {
+      "definition": "All current (split v3) test images.",
+      "n": 3992,
+      "anomalies": 1993,
+      "normal": 1999,
+      "by_label": {
+        "Cell": 375,
+        "Cell-Multi": 257,
+        "Cracking": 188,
+        "Diode": 298,
+        "Diode-Multi": 35,
+        "Hot-Spot": 50,
+        "Hot-Spot-Multi": 49,
+        "No-Anomaly": 1999,
+        "Offline-Module": 164,
+        "Shadowing": 209,
+        "Soiling": 41,
+        "Vegetation": 327
+      }
+    },
+    "sensitivity": {
+      "definition": "Primary images remaining after removing those shown in a near-duplicate review gallery (viewed_in_review_gallery) and those with an uncertain or pending near-duplicate link to a training image (uncertain_link_to_train, unreviewed_link_to_train).",
+      "n": 787,
+      "anomalies": 390,
+      "normal": 397,
+      "by_label": {
+        "Cell": 75,
+        "Cell-Multi": 48,
+        "Cracking": 33,
+        "Diode": 55,
+        "Diode-Multi": 6,
+        "Hot-Spot": 15,
+        "Hot-Spot-Multi": 8,
+        "No-Anomaly": 397,
+        "Offline-Module": 39,
+        "Shadowing": 42,
+        "Soiling": 3,
+        "Vegetation": 66
+      }
+    }
+  },
+  "sensitivity_exclusions": [
+    {
+      "image_id": "14059",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "gallery_viewed"
+    },
+    {
+      "image_id": "16684",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "pending_link"
+    },
+    {
+      "image_id": "17070",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "gallery_viewed"
+    },
+    {
+      "image_id": "17813",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "gallery_viewed"
+    },
+    {
+      "image_id": "18182",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "gallery_viewed"
+    },
+    {
+      "image_id": "18650",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "gallery_viewed"
+    },
+    {
+      "image_id": "18666",
+      "original_label": "No-Anomaly",
+      "sensitivity_exclusion_reason": "pending_link"
+    }
+  ],
+  "cohorts_csv_sha256": "ec0a738fcc480b75f74b4e2cda2d90f05d4c4cfaf347f7f5887fddc6c27b8427"
+}
