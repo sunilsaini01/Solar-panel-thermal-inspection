@@ -79,6 +79,16 @@ def test_release_reloads_and_matches_its_source_bundle():
     assert file_sha256(source / release["candidate"]["weights_file"]) == release["candidate"]["weights_sha256"]
     assert json.loads((source / "bundle.json").read_text())["threshold"] is None  # source bundle left unchanged
 
+
+SPLITS_V3 = ROOT / "data/processed/split_v3/splits.csv"
+
+
+@needs_release
+@pytest.mark.skipif(not SPLITS_V3.exists(), reason="needs split v3 and the dataset images (git-ignored)")
+def test_release_scores_equal_source_bundle_scores():
+    release_dir = ROOT / json.loads(LATEST.read_text())["path"]
+    release = json.loads((release_dir / "release.json").read_text())
+    bundle, source = load_release(), ROOT / release["candidate"]["bundle"]
     splits = pd.read_csv(ROOT / release["split"]["path"], dtype={"image_id": str})
     sample = splits[splits.split == "validation"].iloc[::200]
     items = [(Path(p).name, ROOT / p) for p in sample.path]

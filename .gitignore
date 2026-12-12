@@ -12,6 +12,9 @@ artifacts/cnn/*
 !artifacts/cnn/.gitkeep
 artifacts/release/*
 !artifacts/release/.gitkeep
+# The frozen release r1 is committed so the app works from a fresh clone (e.g. Streamlit Community Cloud).
+!artifacts/release/LATEST.json
+!artifacts/release/r1-baseline_v3/
 data/demo_crops/
 artifacts/baseline_split_v1/*.joblib
 data/demo_crops_v3/

@@ -27,7 +27,17 @@ def get_scores(files: tuple, _bundle, model_version: str):
     return reviewer.score_files(list(files), _bundle)
 
 
-bundle, info = get_release()
+try:
+    bundle, info = get_release()
+except (FileNotFoundError, ValueError) as error:
+    st.title("Thermal module review queue")
+    st.error("No frozen model release could be loaded, so crops can't be scored.")
+    st.markdown(
+        "The app scores with the release named in `artifacts/release/LATEST.json`. Make sure that file and the "
+        "release folder it points to (for example `artifacts/release/r1-baseline_v3/`) are present. To build a "
+        "release locally, run the pipeline in the README up to `python -m src.evaluate`.")
+    st.caption(f"Details: {type(error).__name__}")
+    st.stop()
 threshold = info["threshold"]
 
 st.title("Thermal module review queue")
@@ -58,8 +68,9 @@ else:
         files = reviewer.read_folder(folder)
         st.info(f"Demo: {len(files)} files from `{demo_folder}` (validation crops plus deliberately invalid files).")
     else:
-        st.error(f"`{demo_folder}` not found. Create it with "
-                 "`.\\.venv\\Scripts\\python.exe scripts\\make_demo_folder.py`.")
+        st.warning(f"`{demo_folder}` not found. The demo crops come from the dataset, so they are not in the "
+                   "repository; upload crops instead, or build the folder locally with "
+                   "`.\\.venv\\Scripts\\python.exe scripts\\make_demo_folder.py`.")
 
 files, dropped = reviewer.dedupe(files)
 if dropped:

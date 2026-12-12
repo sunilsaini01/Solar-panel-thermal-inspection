@@ -18,7 +18,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import make_demo_folder  # noqa: E402
 
 SPLITS = ROOT / "data/processed/split_v3/splits.csv"
-pytestmark = pytest.mark.skipif(not (ROOT / "artifacts/release/LATEST.json").exists(), reason="no frozen release")
+HAS_RELEASE = (ROOT / "artifacts/release/LATEST.json").exists()
+needs_release = pytest.mark.skipif(not HAS_RELEASE, reason="no frozen release")
+# The demo folder is built from split v3 and the dataset images, which are git-ignored (absent in CI).
+needs_data = pytest.mark.skipif(not (HAS_RELEASE and SPLITS.exists()), reason="needs split v3 and the dataset images")
 
 
 def build(out: Path, n: int = 12):
@@ -38,6 +41,7 @@ def release():
 
 
 # ------------------------------------------------------------- demo folder safety
+@needs_data
 def test_refuses_nonempty_foreign_folder(tmp_path):
     out = tmp_path / "mine"
     (out / "sub").mkdir(parents=True)
@@ -50,6 +54,7 @@ def test_refuses_nonempty_foreign_folder(tmp_path):
     assert sorted(p.name for p in out.iterdir()) == ["sub", "thesis.docx"]
 
 
+@needs_data
 def test_refuses_when_out_is_a_file(tmp_path):
     target = tmp_path / "file.csv"
     target.write_text("data", encoding="utf-8")
@@ -58,6 +63,7 @@ def test_refuses_when_out_is_a_file(tmp_path):
     assert target.read_text(encoding="utf-8") == "data"
 
 
+@needs_data
 def test_refuses_own_output_plus_stray_file(tmp_path):
     out = tmp_path / "crops"
     build(out)
@@ -68,6 +74,7 @@ def test_refuses_own_output_plus_stray_file(tmp_path):
     assert sorted(p.name for p in out.iterdir()) == before
 
 
+@needs_data
 def test_rebuilds_its_own_output_even_with_other_settings(tmp_path):
     out = tmp_path / "crops"
     build(out, n=12)
@@ -77,6 +84,7 @@ def test_rebuilds_its_own_output_even_with_other_settings(tmp_path):
     assert len(manifest["files"]) == 8 + 2 + 5
 
 
+@needs_data
 def test_demo_uses_validation_crops_only(demo):
     splits = pd.read_csv(SPLITS, dtype={"image_id": str}).set_index("image_id")
     ids = [p.stem for p in demo.glob("*.jpg") if p.stem.isdigit()]
@@ -84,6 +92,7 @@ def test_demo_uses_validation_crops_only(demo):
 
 
 # ------------------------------------------------------------- app logic vs CLI
+@needs_data
 def test_app_download_equals_cli_csv(demo, release, tmp_path):
     bundle, info = release
     out = tmp_path / "cli.csv"
@@ -100,6 +109,7 @@ def test_app_download_equals_cli_csv(demo, release, tmp_path):
     assert len(reviewer.error_view(table)) == 5
 
 
+@needs_data
 def test_queue_flags_follow_frozen_threshold(demo, release):
     bundle, info = release
     table = reviewer.score_files(reviewer.read_folder(demo), bundle)
@@ -129,6 +139,7 @@ def test_dedupe_keeps_first_name():
     assert kept == [("a.jpg", b"1"), ("b.jpg", b"2")] and dropped == ["a.jpg"]
 
 
+@needs_data
 def test_streamlit_app_renders_demo_queue(demo, release):
     pytest.importorskip("streamlit")
     from streamlit.testing.v1 import AppTest
@@ -157,3 +168,33 @@ def test_streamlit_app_renders_demo_queue(demo, release):
 def test_preview_is_lossless_and_unscaled():
     source = (ROOT / "app.py").read_text(encoding="utf-8")
     assert 'output_format="PNG", width=image.width' in source
+
+
+@needs_release
+def test_app_starts_from_a_fresh_clone():
+    """Only committed files: the release loads and the upload page shows its model version."""
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+
+    bundle, info = reviewer.load_release_bundle()
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300).run()
+    assert not at.exception
+    assert any(info["model_version"] in c.value for c in at.caption)
+    assert at.get("file_uploader")
+
+
+def test_app_explains_a_missing_release(monkeypatch, tmp_path):
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+
+    import streamlit as st
+
+    st.cache_resource.clear()                                    # the release is cached across app runs
+    monkeypatch.setattr(reviewer, "RELEASES", tmp_path)          # no LATEST.json here
+    try:
+        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300).run()
+        assert not at.exception
+        assert any("No frozen model release" in e.value for e in at.error)
+        assert not at.get("file_uploader")
+    finally:
+        st.cache_resource.clear()

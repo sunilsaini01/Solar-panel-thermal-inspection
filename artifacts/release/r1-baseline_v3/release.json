@@ -1,0 +1,299 @@
+{
+  "release_id": "r1-baseline_v3",
+  "model_version": "release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947",
+  "created_utc": "2026-12-11T14:20:41+00:00",
+  "stage": "validation only; the test split was not loaded",
+  "candidate": {
+    "bundle": "artifacts/baseline_v3",
+    "model_type": "baseline",
+    "candidate": "hgb_all",
+    "model_version": "baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947",
+    "weights_file": "model.joblib",
+    "weights_sha256": "68ce3de7a9475f4b85f89949ad4a8dbae574b1916629e8cf3bdb9cba5dcd7430"
+  },
+  "threshold": 0.15863836880606363,
+  "threshold_repr": "0.15863836880606363",
+  "selection_rule": "Highest precision among thresholds with anomaly recall >= 0.9; ties broken by higher recall, then higher threshold. Candidate thresholds are the distinct validation scores; flag = score >= threshold.",
+  "min_recall": 0.9,
+  "split": {
+    "path": "data/processed/split_v3/splits.csv",
+    "sha256": "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec",
+    "cohort": "validation primary (one representative per reviewed group)",
+    "n": 3992,
+    "anomalies": 1993
+  },
+  "preprocess": {
+    "height": 40,
+    "width": 24,
+    "normalization": "raw",
+    "allow_rotate": true,
+    "version": "1"
+  },
+  "preprocess_version": "1",
+  "features": [
+    "p05",
+    "p50",
+    "p95",
+    "min",
+    "max",
+    "std",
+    "iqr",
+    "skew",
+    "kurtosis",
+    "contrast_p95",
+    "contrast_p99",
+    "contrast_max",
+    "hot_zscore_max",
+    "contrast_min",
+    "cold_area",
+    "blob_fixed_area",
+    "blob_fixed_height",
+    "blob_fixed_width",
+    "blob_fixed_elongation",
+    "blob_fixed_fill",
+    "blob_fixed_count",
+    "blob_adapt_area",
+    "blob_adapt_height",
+    "blob_adapt_width",
+    "blob_adapt_elongation",
+    "blob_adapt_fill",
+    "blob_adapt_count",
+    "blob_whole_area",
+    "blob_whole_height",
+    "blob_whole_width",
+    "blob_whole_elongation",
+    "blob_whole_fill",
+    "blob_whole_count",
+    "local_max",
+    "local_p99",
+    "local_count",
+    "local_min",
+    "row_step_max",
+    "col_step_max",
+    "row_range",
+    "col_range",
+    "col_band_max",
+    "col_band_width",
+    "row_band_max",
+    "grad_mean",
+    "grad_max",
+    "lr_asymmetry",
+    "tb_asymmetry",
+    "bottom_minus_interior",
+    "top_minus_interior",
+    "side_minus_interior",
+    "edge_hot_max"
+  ],
+  "features_version": "2",
+  "positive_label": 1,
+  "positive_meaning": "original_label != 'No-Anomaly'",
+  "validation": {
+    "average_precision": 0.9634470466936644,
+    "roc_auc": 0.9561343642217496,
+    "anomalies_in_top_20": 20,
+    "k": 20,
+    "scenario_2pct_precision_at_20": 0.8857999999999999,
+    "auc_by_label_vs_normal": {
+      "Cell": 0.9679506419876603,
+      "Cell-Multi": 0.9763729521010506,
+      "Cracking": 0.9901307036496972,
+      "Diode": 0.9806809759394747,
+      "Diode-Multi": 0.9313228042592725,
+      "Hot-Spot": 0.922311155577789,
+      "Hot-Spot-Multi": 0.9657277618401037,
+      "Offline-Module": 0.8783141570785394,
+      "Shadowing": 0.9079300415758118,
+      "Soiling": 0.9850901060286241,
+      "Vegetation": 0.9573471751166103
+    },
+    "at_threshold": {
+      "threshold": 0.15863836880606363,
+      "tp": 1795,
+      "fp": 235,
+      "tn": 1764,
+      "fn": 198,
+      "precision": 0.8842364532019704,
+      "recall": 0.9006522829904666,
+      "specificity": 0.8824412206103052,
+      "false_alerts_per_100_normal": 11.755877938969485,
+      "flagged": 2030,
+      "n": 3992,
+      "n_candidate_thresholds": 3992,
+      "n_eligible": 1964
+    },
+    "recall_by_label_at_threshold": {
+      "Cell": {
+        "n": 375,
+        "recall": 0.9333333333333333,
+        "missed": 25
+      },
+      "Cell-Multi": {
+        "n": 256,
+        "recall": 0.953125,
+        "missed": 12
+      },
+      "Cracking": {
+        "n": 188,
+        "recall": 0.9787234042553191,
+        "missed": 4
+      },
+      "Diode": {
+        "n": 299,
+        "recall": 0.9632107023411371,
+        "missed": 11
+      },
+      "Diode-Multi": {
+        "n": 35,
+        "recall": 0.8571428571428571,
+        "missed": 5
+      },
+      "Hot-Spot": {
+        "n": 50,
+        "recall": 0.8,
+        "missed": 10
+      },
+      "Hot-Spot-Multi": {
+        "n": 49,
+        "recall": 0.9183673469387755,
+        "missed": 4
+      },
+      "Offline-Module": {
+        "n": 164,
+        "recall": 0.7012195121951219,
+        "missed": 49
+      },
+      "Shadowing": {
+        "n": 209,
+        "recall": 0.7942583732057417,
+        "missed": 43
+      },
+      "Soiling": {
+        "n": 41,
+        "recall": 0.9512195121951219,
+        "missed": 2
+      },
+      "Vegetation": {
+        "n": 327,
+        "recall": 0.8990825688073395,
+        "missed": 33
+      }
+    }
+  },
+  "saved_score_check": {
+    "n": 3992,
+    "max_abs_diff": 4.999986977782811e-07,
+    "tolerance": 5e-07,
+    "pass": true
+  },
+  "comparator": {
+    "bundle": "artifacts/cnn_e60_v3",
+    "model_version": "cnn-conv16-conv32-gap-linear-20261211-split1f884f69-waf98023b0048",
+    "validation": {
+      "average_precision": 0.9256272999564766,
+      "roc_auc": 0.9068053846290933,
+      "anomalies_in_top_20": 20,
+      "k": 20,
+      "scenario_2pct_precision_at_20": 0.7582000000000001,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.9109261297315325,
+        "Cell-Multi": 0.9653244591045522,
+        "Cracking": 0.9821400061732994,
+        "Diode": 0.9345625990252651,
+        "Diode-Multi": 0.9336811262774245,
+        "Hot-Spot": 0.7907453726863433,
+        "Hot-Spot-Multi": 0.9489030229400415,
+        "Offline-Module": 0.7064812894252004,
+        "Shadowing": 0.8218463298634964,
+        "Soiling": 0.9543674276162472,
+        "Vegetation": 0.9449418899051972
+      },
+      "at_threshold": {
+        "threshold": 0.25211000442504883,
+        "tp": 1794,
+        "fp": 655,
+        "tn": 1344,
+        "fn": 199,
+        "precision": 0.7325438954675377,
+        "recall": 0.9001505268439538,
+        "specificity": 0.6723361680840421,
+        "false_alerts_per_100_normal": 32.7663831915958,
+        "flagged": 2449,
+        "n": 3992,
+        "n_candidate_thresholds": 3936,
+        "n_eligible": 1544
+      },
+      "recall_by_label_at_threshold": {
+        "Cell": {
+          "n": 375,
+          "recall": 0.9146666666666666,
+          "missed": 32
+        },
+        "Cell-Multi": {
+          "n": 256,
+          "recall": 0.96875,
+          "missed": 8
+        },
+        "Cracking": {
+          "n": 188,
+          "recall": 0.9840425531914894,
+          "missed": 3
+        },
+        "Diode": {
+          "n": 299,
+          "recall": 0.9431438127090301,
+          "missed": 17
+        },
+        "Diode-Multi": {
+          "n": 35,
+          "recall": 0.9142857142857143,
+          "missed": 3
+        },
+        "Hot-Spot": {
+          "n": 50,
+          "recall": 0.74,
+          "missed": 13
+        },
+        "Hot-Spot-Multi": {
+          "n": 49,
+          "recall": 0.9591836734693877,
+          "missed": 2
+        },
+        "Offline-Module": {
+          "n": 164,
+          "recall": 0.6280487804878049,
+          "missed": 61
+        },
+        "Shadowing": {
+          "n": 209,
+          "recall": 0.7942583732057417,
+          "missed": 43
+        },
+        "Soiling": {
+          "n": 41,
+          "recall": 0.9512195121951219,
+          "missed": 2
+        },
+        "Vegetation": {
+          "n": 327,
+          "recall": 0.9541284403669725,
+          "missed": 15
+        }
+      }
+    }
+  },
+  "cli_verification": {
+    "rows": 3992,
+    "all_ok": true,
+    "max_abs_score_diff": 0.0,
+    "flags_match_rule": true,
+    "counts_match": true,
+    "model_versions": [
+      "release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947"
+    ],
+    "pass": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  }
+}
