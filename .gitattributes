@@ -1,0 +1,35 @@
+# Default: Git decides what is text and stores text with LF line endings.
+* text=auto
+
+# Source, docs and config: LF everywhere, including Windows working copies.
+*.py           text eol=lf
+*.md           text eol=lf
+*.txt          text eol=lf
+*.toml         text eol=lf
+*.yml          text eol=lf
+*.yaml         text eol=lf
+*.cfg          text eol=lf
+*.ini          text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+*.gitkeep      text eol=lf
+LICENSE        text eol=lf
+
+# Generated outputs: keep byte-for-byte as written. Some are verified by SHA-256
+# (reports/v3/final_test/scoring_run.json records the hashes of predictions.csv and cohorts.csv),
+# so line-ending conversion would break those checks on other operating systems.
+artifacts/**/*.csv   -text
+artifacts/**/*.json  -text
+reports/**/*.csv     -text
+reports/**/*.json    -text
+data/reviewed/*.csv  -text
+
+# Binary files
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.pdf    binary
+*.zip    binary
+*.joblib binary
+*.pt     binary
+*.npz    binary
