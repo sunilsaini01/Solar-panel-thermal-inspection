@@ -1,6 +1,8 @@
 """Final test evaluation: cohorts, release verification, saved predictions and regenerated metrics.
 
 None of these tests scores a test image: they read the saved outputs of `python -m src.final_eval`.
+Tests marked needs_local also need the frozen release and split v3, which are git-ignored; on a fresh
+clone (and in CI) they skip, and the rest check the committed reports on their own.
 """
 
 import json
@@ -19,11 +21,20 @@ from src.predict import file_sha256
 pytestmark = pytest.mark.skipif(not (OUT / "predictions.csv").exists(), reason="run python -m src.final_eval first")
 SPLITS = ROOT / "data/processed/split_v3/splits.csv"
 OVERLAP = ROOT / "reports/v3/test_overlap.csv"
+needs_local = pytest.mark.skipif(
+    not ((ROOT / "artifacts/release/LATEST.json").exists() and SPLITS.exists()),
+    reason="needs the frozen release and split v3 (git-ignored); run the pipeline first")
 
 
 @pytest.fixture(scope="module")
 def release():
     return verify_release()
+
+
+@pytest.fixture(scope="module")
+def saved_release():
+    """The release facts recorded in the committed metrics.json at scoring time."""
+    return json.loads((OUT / "metrics.json").read_text(encoding="utf-8"))["release"]
 
 
 @pytest.fixture(scope="module")
@@ -36,13 +47,17 @@ def pred():
     return read_predictions(OUT / "predictions.csv")
 
 
-def test_release_hashes_verified(release):
+@needs_local
+def test_release_hashes_verified(release, saved_release):
     assert release["pass"] and all(release["checks"].values())
     assert release["split_sha256"] == "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec"
     assert release["weights_sha256"].startswith("68ce3de7a947")
     assert release["threshold_repr"] == "0.15863836880606363"
+    for key in ("model_version", "threshold_repr", "weights_sha256", "split_sha256"):
+        assert release[key] == saved_release[key]
 
 
+@needs_local
 def test_tampered_release_is_refused(tmp_path, release):
     copy = tmp_path / "r1"
     shutil.copytree(ROOT / release["release_dir"], copy)
@@ -61,6 +76,7 @@ def test_cohort_sizes_and_nesting(cohorts):
     assert cohorts.image_id.is_unique
 
 
+@needs_local
 def test_cohorts_match_sources_and_definitions(cohorts):
     rebuilt = build_cohorts(SPLITS, OVERLAP)
     assert rebuilt.astype(str).equals(cohorts[rebuilt.columns].astype(str))
@@ -75,7 +91,8 @@ def test_cohorts_match_sources_and_definitions(cohorts):
     assert definitions["sources"]["splits"]["sha256"] == file_sha256(SPLITS)
 
 
-def test_predictions_fixed_model_and_threshold(pred, cohorts, release):
+def test_predictions_fixed_model_and_threshold(pred, cohorts, saved_release):
+    release = saved_release
     run = json.loads((OUT / "scoring_run.json").read_text(encoding="utf-8"))
     assert run["predictions_sha256"] == file_sha256(OUT / "predictions.csv")
     assert run["cohorts_csv_sha256"] == file_sha256(OUT / "cohorts.csv")
@@ -87,7 +104,8 @@ def test_predictions_fixed_model_and_threshold(pred, cohorts, release):
         assert pred.set_index("image_id")[col].loc[cohorts.image_id].astype(str).tolist() == cohorts[col].astype(str).tolist()
 
 
-def test_metrics_regenerate_from_saved_predictions(pred, release):
+def test_metrics_regenerate_from_saved_predictions(pred, saved_release):
+    release = saved_release
     saved = json.loads((OUT / "metrics.json").read_text(encoding="utf-8"))["cohorts"]
     assert json.loads(json.dumps(all_metrics(pred, release))) == saved
     p = saved["primary"]
@@ -96,7 +114,8 @@ def test_metrics_regenerate_from_saved_predictions(pred, release):
     assert p["recall_by_label"]["Soiling"]["total"] == 3 and p["recall_by_label"]["Soiling"]["small_count"]
 
 
-def test_second_run_never_rescores(monkeypatch, release, cohorts):
+def test_second_run_never_rescores(monkeypatch, saved_release, cohorts):
+    release = saved_release
     def boom(*_):
         raise AssertionError("rescored")
     monkeypatch.setattr(final_eval, "load_bundle", boom)
@@ -105,9 +124,9 @@ def test_second_run_never_rescores(monkeypatch, release, cohorts):
     assert len(reused) == 3992
 
 
-def test_saved_predictions_with_wrong_cohort_hash_are_refused(release, cohorts):
+def test_saved_predictions_with_wrong_cohort_hash_are_refused(saved_release, cohorts):
     with pytest.raises(SystemExit, match="refusing to rescore"):
-        score_once(release, cohorts, "0" * 64, OUT)
+        score_once(saved_release, cohorts, "0" * 64, OUT)
 
 
 def test_wilson_interval():

@@ -1,5 +1,6 @@
 # Solar-panel thermal inspection
 
+[![tests](https://github.com/sunilsaini01/Solar-panel-thermal-inspection/actions/workflows/tests.yml/badge.svg)](https://github.com/sunilsaini01/Solar-panel-thermal-inspection/actions/workflows/tests.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/release/python-3110/)
 [![License: MIT](https://img.shields.io/github/license/sunilsaini01/Solar-panel-thermal-inspection)](LICENSE)
 [![scikit-learn 1.9](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
@@ -152,6 +153,8 @@ current revised split; earlier splits and models are kept unchanged for comparis
 # 13. Tests
 & $py -m pytest -q
 ```
+
+GitHub Actions (`.github/workflows/tests.yml`) runs the tests on every push and pull request to `main`. The dataset, processed splits and frozen release are git-ignored, so the tests that need them skip there; run the full suite locally after the pipeline.
 
 ### Batch scorer output
 
