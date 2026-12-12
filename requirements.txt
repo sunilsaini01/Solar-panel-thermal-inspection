@@ -1,0 +1,12 @@
+# Data audit, splits, preprocessing, features, EDA, baseline and batch scoring (Python 3.11)
+# CNN: install CPU PyTorch separately (tested with torch 2.15.0+cpu):
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+Pillow==13.0.0
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+tabulate==0.10.0
+streamlit==1.68.0
+pytest==9.2.0

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/baseline/*
+!artifacts/baseline/.gitkeep
+artifacts/cnn/*
+!artifacts/cnn/.gitkeep
+artifacts/release/*
+!artifacts/release/.gitkeep
+data/demo_crops/
+artifacts/baseline_split_v1/*.joblib
+data/demo_crops_v3/
