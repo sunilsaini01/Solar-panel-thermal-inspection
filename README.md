@@ -1,5 +1,12 @@
 # Solar-panel thermal inspection
 
+[![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/release/python-3110/)
+[![License: MIT](https://img.shields.io/github/license/sunilsaini01/Solar-panel-thermal-inspection)](LICENSE)
+[![scikit-learn 1.9](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![PyTorch 2.15](https://img.shields.io/badge/PyTorch-2.15-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Streamlit 1.68](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Last commit](https://img.shields.io/github/last-commit/sunilsaini01/Solar-panel-thermal-inspection)](https://github.com/sunilsaini01/Solar-panel-thermal-inspection/commits/main)
+
 This project will rank thermal images of individual photovoltaic modules for a technician to review. The first model will answer a binary question for each crop and rank the queue by anomaly score. The review metric is the number of genuine anomalies among the first 20 images.
 
 ## Project layout
