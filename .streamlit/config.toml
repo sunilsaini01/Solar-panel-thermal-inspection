@@ -1,0 +1,11 @@
+[server]
+# Local reviewer: listen on this machine only.
+address = "localhost"
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Hide the Deploy button; this is a local tool.
+toolbarMode = "minimal"
