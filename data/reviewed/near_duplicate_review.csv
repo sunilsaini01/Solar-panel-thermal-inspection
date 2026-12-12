@@ -1,0 +1,72 @@
+left_id,right_id,left_label,right_label,partitions_split_v1,raw_rms,max_abs_diff,decision,note
+5687,15571,Cell,No-Anomaly,validation-train,0.46,1.0,confirmed,Identical incl. hot bottom-right corner; label conflict Cell vs No-Anomaly (No-Anomaly copy looks mislabelled).
+1448,16999,Diode,No-Anomaly,validation-validation,0.467,2.0,confirmed,Identical incl. warm bottom patch; label conflict Diode vs No-Anomaly.
+1594,13046,Diode,No-Anomaly,test-train,0.566,2.0,confirmed,Identical incl. cool left band; label conflict Diode vs No-Anomaly.
+15821,16113,No-Anomaly,No-Anomaly,test-train,0.793,3.0,confirmed,"Identical re-encode, both No-Anomaly."
+4616,10147,Cell-Multi,No-Anomaly,train-train,1.097,4.0,confirmed,Identical incl. two hot spots; label conflict Cell-Multi vs No-Anomaly (No-Anomaly copy looks mislabelled).
+17899,10550,No-Anomaly,No-Anomaly,test-train,1.369,6.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 6 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+12550,12551,No-Anomaly,No-Anomaly,validation-train,1.384,9.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 9 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+13208,13207,No-Anomaly,No-Anomaly,test-train,1.436,4.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 4 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+10551,12551,No-Anomaly,No-Anomaly,validation-train,1.461,4.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 4 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+14059,14060,No-Anomaly,No-Anomaly,test-train,1.47,5.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 5 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+12947,12948,No-Anomaly,No-Anomaly,test-validation,1.502,5.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 5 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+18520,18519,No-Anomaly,No-Anomaly,test-train,1.542,5.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 5 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+18520,18521,No-Anomaly,No-Anomaly,test-train,1.556,6.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 6 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+17337,17325,No-Anomaly,No-Anomaly,test-train,1.635,11.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+14073,14074,No-Anomaly,No-Anomaly,test-train,1.649,6.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 6 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+14068,14069,No-Anomaly,No-Anomaly,test-train,1.673,9.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 9 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+2245,2459,Diode,Diode,test-train,1.702,5.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+17899,10551,No-Anomaly,No-Anomaly,test-validation,1.755,6.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 6 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+18706,13762,No-Anomaly,No-Anomaly,validation-train,1.771,6.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11025,11019,No-Anomaly,No-Anomaly,test-validation,1.82,6.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 6 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+13932,13930,No-Anomaly,No-Anomaly,test-train,1.827,6.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 6 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+13039,13040,No-Anomaly,No-Anomaly,validation-train,1.895,8.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 8 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+19238,19231,No-Anomaly,No-Anomaly,validation-train,1.897,7.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 7 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+11020,11024,No-Anomaly,No-Anomaly,validation-train,1.925,8.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 8 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+18527,18526,No-Anomaly,No-Anomaly,test-train,1.958,8.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 8 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+18819,10399,No-Anomaly,No-Anomaly,validation-train,1.962,6.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11019,11021,No-Anomaly,No-Anomaly,validation-train,1.968,10.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 10 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+15821,10551,No-Anomaly,No-Anomaly,test-validation,1.975,6.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+19360,19362,No-Anomaly,No-Anomaly,validation-train,1.984,8.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 8 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+16664,16668,No-Anomaly,No-Anomaly,validation-train,1.995,7.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 7 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+15880,12655,No-Anomaly,No-Anomaly,validation-train,2.002,7.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+13591,13592,No-Anomaly,No-Anomaly,test-validation,2.086,7.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 7 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+11039,10031,No-Anomaly,No-Anomaly,test-validation,2.102,6.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+13974,13973,No-Anomaly,No-Anomaly,test-validation,2.164,8.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 8 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+18818,18819,No-Anomaly,No-Anomaly,test-validation,2.423,9.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 9 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+17878,17884,No-Anomaly,No-Anomaly,test-validation,2.478,9.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 9 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+15642,15641,No-Anomaly,No-Anomaly,test-validation,2.535,8.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 8 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+3507,2992,Shadowing,Shadowing,test-validation,2.552,9.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11029,11028,No-Anomaly,No-Anomaly,test-validation,2.566,9.0,uncertain,Indistinguishable at 24x40 but per-pixel noise up to 9 grey levels; could be the same module in consecutive frames or neighbouring uniform modules. Not grouped.
+10882,19064,No-Anomaly,No-Anomaly,validation-train,2.599,9.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11655,11658,No-Anomaly,No-Anomaly,validation-train,2.925,8.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+17104,3544,No-Anomaly,Shadowing,test-train,3.632,9.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+17813,17810,No-Anomaly,No-Anomaly,test-validation,3.695,15.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+10987,10994,No-Anomaly,No-Anomaly,test-validation,3.968,19.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+18182,12665,No-Anomaly,No-Anomaly,test-train,3.992,11.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+15395,15394,No-Anomaly,No-Anomaly,test-validation,4.299,20.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+18650,18633,No-Anomaly,No-Anomaly,test-validation,4.427,19.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+12959,12960,No-Anomaly,No-Anomaly,test-validation,4.677,23.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+12770,10297,No-Anomaly,No-Anomaly,validation-train,4.759,17.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+9148,9478,Vegetation,Vegetation,test-train,4.927,21.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+14245,14247,No-Anomaly,No-Anomaly,validation-train,4.944,18.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+13256,13249,No-Anomaly,No-Anomaly,test-train,5.083,18.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+675,262,Offline-Module,Offline-Module,validation-train,5.104,27.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+10774,10125,No-Anomaly,No-Anomaly,validation-train,5.132,18.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+2877,3544,Shadowing,Shadowing,test-train,5.293,12.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+13256,13255,No-Anomaly,No-Anomaly,test-validation,6.132,17.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+13250,13249,No-Anomaly,No-Anomaly,test-train,6.265,18.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+17070,17066,No-Anomaly,No-Anomaly,test-validation,6.747,27.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+10946,15929,No-Anomaly,No-Anomaly,validation-train,7.039,15.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+539,73,Offline-Module,Offline-Module,test-train,7.169,19.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11663,11655,No-Anomaly,No-Anomaly,test-validation,7.325,16.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11095,11096,No-Anomaly,No-Anomaly,test-train,8.235,17.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+14244,14245,No-Anomaly,No-Anomaly,test-validation,8.722,28.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11095,11091,No-Anomaly,No-Anomaly,test-validation,10.092,21.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+3015,3544,Shadowing,Shadowing,test-train,11.172,16.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+13122,19555,No-Anomaly,No-Anomaly,validation-train,11.684,39.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+11091,11096,No-Anomaly,No-Anomaly,validation-train,17.521,27.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+12639,14304,No-Anomaly,No-Anomaly,test-validation,18.153,37.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+17795,15064,No-Anomaly,No-Anomaly,test-validation,24.791,33.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+562,16156,Offline-Module,No-Anomaly,validation-train,47.138,57.0,distinct,Visible structural differences or structured difference map; similar generic panels.
+12784,262,No-Anomaly,Offline-Module,test-train,49.769,68.0,distinct,Visible structural differences or structured difference map; similar generic panels.
