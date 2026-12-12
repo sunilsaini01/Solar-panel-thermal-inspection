@@ -1,0 +1,25 @@
+image_id,group_id,original_label,base_split,policy,reason
+1585,exact-1144,Diode,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 1144; one copy kept."
+2448,exact-1566,Diode,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 1566; one copy kept."
+556,exact-188,Offline-Module,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 188; one copy kept."
+3087,exact-2584,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2584; one copy kept."
+2889,exact-2700,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2700; one copy kept."
+2825,exact-2746,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2746; one copy kept."
+3146,exact-2755,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2755; one copy kept."
+3063,exact-2790,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2790; one copy kept."
+2973,exact-2858,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2858; one copy kept."
+3479,exact-2860,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2860; one copy kept."
+3539,exact-2908,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 2908; one copy kept."
+3431,exact-3071,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 3071; one copy kept."
+3376,exact-3179,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 3179; one copy kept."
+3449,exact-3330,Shadowing,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 3330; one copy kept."
+640,exact-505,Offline-Module,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 505; one copy kept."
+9571,exact-9227,Vegetation,,exact_duplicate,"Exact duplicate (identical pixels, same label) of image 9227; one copy kept."
+15571,rev-nd01,No-Anomaly,train,label_conflict,Confirmed near-duplicate with conflicting binary labels (5687=Cell vs 15571=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+5687,rev-nd01,Cell,train,label_conflict,Confirmed near-duplicate with conflicting binary labels (5687=Cell vs 15571=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+1448,rev-nd02,Diode,train,label_conflict,Confirmed near-duplicate with conflicting binary labels (1448=Diode vs 16999=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+16999,rev-nd02,No-Anomaly,train,label_conflict,Confirmed near-duplicate with conflicting binary labels (1448=Diode vs 16999=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+13046,rev-nd03,No-Anomaly,test,label_conflict,Confirmed near-duplicate with conflicting binary labels (1594=Diode vs 13046=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+1594,rev-nd03,Diode,test,label_conflict,Confirmed near-duplicate with conflicting binary labels (1594=Diode vs 13046=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+10147,rev-nd05,No-Anomaly,validation,label_conflict,Confirmed near-duplicate with conflicting binary labels (4616=Cell-Multi vs 10147=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
+4616,rev-nd05,Cell-Multi,validation,label_conflict,Confirmed near-duplicate with conflicting binary labels (4616=Cell-Multi vs 10147=No-Anomaly); publisher labels kept; excluded from training and primary metrics pending adjudication.
