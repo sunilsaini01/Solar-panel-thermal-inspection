@@ -1,0 +1,48 @@
+image_id,file_name,anomaly_score,review_flag,model_version,status
+5856,5856.jpg,0.9999993343935603,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+9708,9708.jpg,0.9999985598430076,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+1706,1706.jpg,0.9999972716028159,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+5912,5912.jpg,0.9999967899641252,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+7581,7581.jpg,0.9999959597291797,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+1921,1921.jpg,0.999976326298693,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+1500,1500.jpg,0.9999739850534848,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+2288,2288.jpg,0.9999721947689916,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+1950,1950.jpg,0.9999368955859198,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+3169,3169.jpg,0.9998646928033849,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+3169_copy,3169_copy.png,0.9998646928033849,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+2485,2485.jpg,0.9998509427394431,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+6176,6176.jpg,0.9998003089090959,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+5959,5959.jpg,0.9996254370079325,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+4852,4852.jpg,0.99948882342791,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+3044,3044.jpg,0.9991491760861267,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+8304,8304.jpg,0.9987007058573417,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+7127,7127.jpg,0.9981269341090154,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+4408,4408.jpg,0.9979172576343713,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+2829,2829.jpg,0.9959394972023738,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+5980,5980.jpg,0.9724538675755916,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+5063,5063.jpg,0.9664630088300659,true,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+2684,2684.jpg,0.12885105995034954,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+12282,12282.jpg,0.09022600443987869,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+12854,12854.jpg,0.07962761927137396,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+15007,15007.jpg,0.06363183440680965,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+12911,12911.jpg,0.05075391900116492,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+17597,17597.jpg,0.030942013358904247,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+6908,6908.jpg,0.016448166941140523,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+19949,19949.jpg,0.0074834088231946275,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+9231,9231.jpg,0.006833095486128802,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+12167,12167.jpg,0.004359139174950899,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+10182,10182.jpg,0.00400491773227673,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+7621,7621.jpg,0.003041073387993094,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+15345,15345.jpg,0.002651098435459778,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+19456,19456.jpg,0.0015478722370977581,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+14429,14429.jpg,0.0013820358923011444,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+11240,11240.jpg,0.001189456571744891,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+19387,19387.jpg,0.0004665937146507313,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+19449,19449.jpg,2.8358753008839397e-05,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+rot_19449,rot_19449.png,2.8358753008839397e-05,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+16740,16740.jpg,9.837288540782653e-06,false,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,ok
+corrupt,corrupt.jpg,,,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,decode_error: Cannot decode image: not a recognised image file
+empty,empty.jpg,,,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,decode_error: Cannot decode image: not a recognised image file
+notes,notes.txt,,,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,decode_error: Cannot decode image: not a recognised image file
+truncated,truncated.jpg,,,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,decode_error: Cannot decode image: Truncated File Read
+wrong_size,wrong_size.png,,,release-r1-baseline_v3-baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947,"wrong_size: Expected 24x40 px, got 64x64"
