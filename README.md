@@ -264,6 +264,10 @@ Earlier versions are kept for comparison:
 2. The test set is now spent for r1. A claim about other plants, cameras or field prevalence needs a labelled sample from a new inspection site (see `reports/v3/final_test/model_card.md`).
 3. Try the reviewer with a technician on real batches and collect their feedback on the queue and the threshold.
 
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and the project rules, such as not rescoring the test set.
+
 ## License
 
 The code in this repository is released under the [MIT License](LICENSE).
