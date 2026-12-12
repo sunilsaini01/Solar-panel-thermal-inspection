@@ -1,0 +1,618 @@
+{
+  "model_type": "baseline",
+  "candidate": "hgb_all",
+  "model_file": "model.joblib",
+  "model_version": "baseline-hgb_all-20261211-split1f884f69-w68ce3de7a947",
+  "weights_sha256": "68ce3de7a9475f4b85f89949ad4a8dbae574b1916629e8cf3bdb9cba5dcd7430",
+  "features": [
+    "p05",
+    "p50",
+    "p95",
+    "min",
+    "max",
+    "std",
+    "iqr",
+    "skew",
+    "kurtosis",
+    "contrast_p95",
+    "contrast_p99",
+    "contrast_max",
+    "hot_zscore_max",
+    "contrast_min",
+    "cold_area",
+    "blob_fixed_area",
+    "blob_fixed_height",
+    "blob_fixed_width",
+    "blob_fixed_elongation",
+    "blob_fixed_fill",
+    "blob_fixed_count",
+    "blob_adapt_area",
+    "blob_adapt_height",
+    "blob_adapt_width",
+    "blob_adapt_elongation",
+    "blob_adapt_fill",
+    "blob_adapt_count",
+    "blob_whole_area",
+    "blob_whole_height",
+    "blob_whole_width",
+    "blob_whole_elongation",
+    "blob_whole_fill",
+    "blob_whole_count",
+    "local_max",
+    "local_p99",
+    "local_count",
+    "local_min",
+    "row_step_max",
+    "col_step_max",
+    "row_range",
+    "col_range",
+    "col_band_max",
+    "col_band_width",
+    "row_band_max",
+    "grad_mean",
+    "grad_max",
+    "lr_asymmetry",
+    "tb_asymmetry",
+    "bottom_minus_interior",
+    "top_minus_interior",
+    "side_minus_interior",
+    "edge_hot_max"
+  ],
+  "features_version": "2",
+  "feature_groups": {
+    "absolute": [
+      "p05",
+      "p50",
+      "p95",
+      "min",
+      "max"
+    ],
+    "spread": [
+      "std",
+      "iqr",
+      "skew",
+      "kurtosis"
+    ],
+    "contrast": [
+      "contrast_p95",
+      "contrast_p99",
+      "contrast_max",
+      "hot_zscore_max",
+      "contrast_min",
+      "cold_area"
+    ],
+    "blob": [
+      "blob_fixed_area",
+      "blob_fixed_height",
+      "blob_fixed_width",
+      "blob_fixed_elongation",
+      "blob_fixed_fill",
+      "blob_fixed_count",
+      "blob_adapt_area",
+      "blob_adapt_height",
+      "blob_adapt_width",
+      "blob_adapt_elongation",
+      "blob_adapt_fill",
+      "blob_adapt_count",
+      "blob_whole_area",
+      "blob_whole_height",
+      "blob_whole_width",
+      "blob_whole_elongation",
+      "blob_whole_fill",
+      "blob_whole_count"
+    ],
+    "local": [
+      "local_max",
+      "local_p99",
+      "local_count",
+      "local_min"
+    ],
+    "profile": [
+      "row_step_max",
+      "col_step_max",
+      "row_range",
+      "col_range",
+      "col_band_max",
+      "col_band_width",
+      "row_band_max"
+    ],
+    "structure": [
+      "grad_mean",
+      "grad_max",
+      "lr_asymmetry",
+      "tb_asymmetry"
+    ],
+    "edge": [
+      "bottom_minus_interior",
+      "top_minus_interior",
+      "side_minus_interior",
+      "edge_hot_max"
+    ]
+  },
+  "preprocess": {
+    "height": 40,
+    "width": 24,
+    "normalization": "raw",
+    "allow_rotate": true,
+    "version": "1"
+  },
+  "preprocess_version": "1",
+  "positive_label": 1,
+  "positive_meaning": "original_label != 'No-Anomaly'",
+  "score": "predict_proba of the anomaly class (a ranking signal, not a calibrated probability)",
+  "threshold": null,
+  "seed": 42,
+  "data": {
+    "splits_csv": "data/processed/split_v3/splits.csv",
+    "splits_sha256": "1f884f699b80c179bddc005572c9682e9afe2a5f5792d58d20eccb1cdfae44ec",
+    "n_train": 11980,
+    "n_validation": 3992,
+    "n_validation_primary": 3992,
+    "n_groups_train": 11979,
+    "cv": "StratifiedGroupKFold(n_splits=5, shuffle=True) on is_anomaly, grouped by group_id"
+  },
+  "validation": {
+    "average_precision": 0.9634470466936644,
+    "roc_auc": 0.9561343642217496,
+    "precision_at_20": 1.0,
+    "hits_at_20": 20,
+    "k": 20,
+    "anomaly_fraction": 0.499248496993988,
+    "n": 3992,
+    "scenario_2pct_precision_at_20": 0.8857999999999999,
+    "scenario_p05": 0.75,
+    "scenario_p95": 1.0,
+    "scenario_anomalies_per_pool": 41,
+    "auc_by_label_vs_normal": {
+      "Cell": 0.9679506419876603,
+      "Cell-Multi": 0.9763729521010506,
+      "Cracking": 0.9901307036496972,
+      "Diode": 0.9806809759394747,
+      "Diode-Multi": 0.9313228042592725,
+      "Hot-Spot": 0.922311155577789,
+      "Hot-Spot-Multi": 0.9657277618401037,
+      "Offline-Module": 0.8783141570785394,
+      "Shadowing": 0.9079300415758118,
+      "Soiling": 0.9850901060286241,
+      "Vegetation": 0.9573471751166103
+    },
+    "cohorts": {
+      "primary": {
+        "n": 3992,
+        "n_anomaly": 1993,
+        "average_precision": 0.9634470466936644,
+        "roc_auc": 0.9561343642217496,
+        "hits_at_20": 20,
+        "dropped_from_validation": 0
+      },
+      "omit_uncertain": {
+        "n": 3982,
+        "n_anomaly": 1993,
+        "average_precision": 0.9634502225328602,
+        "roc_auc": 0.9559241659533858,
+        "hits_at_20": 20,
+        "dropped_from_validation": 10
+      },
+      "omit_uncertain_and_unreviewed": {
+        "n": 3974,
+        "n_anomaly": 1993,
+        "average_precision": 0.9634506957458931,
+        "roc_auc": 0.9557479446614388,
+        "hits_at_20": 20,
+        "dropped_from_validation": 18
+      }
+    },
+    "cv_average_precision": 0.9601918233770551,
+    "best_params": {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.1,
+      "max_iter": 800,
+      "max_leaf_nodes": 63
+    },
+    "n_features": 52,
+    "fit_seconds": 176.0
+  },
+  "all_candidates": {
+    "logreg_all": {
+      "average_precision": 0.9255391974691992,
+      "roc_auc": 0.9081505127877538,
+      "precision_at_20": 1.0,
+      "hits_at_20": 20,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.7900999999999999,
+      "scenario_p05": 0.65,
+      "scenario_p95": 0.9,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.9391282307820576,
+        "Cell-Multi": 0.9659556340670336,
+        "Cracking": 0.9842767128244974,
+        "Diode": 0.9491267372816843,
+        "Diode-Multi": 0.911069820624598,
+        "Hot-Spot": 0.8148874437218611,
+        "Hot-Spot-Multi": 0.9541811722187625,
+        "Offline-Module": 0.7301333593626081,
+        "Shadowing": 0.7661294762213642,
+        "Soiling": 0.9610048926902474,
+        "Vegetation": 0.9266131536716371
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.9255391974691992,
+          "roc_auc": 0.9081505127877538,
+          "hits_at_20": 20,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.9255591696145105,
+          "roc_auc": 0.9077555758881576,
+          "hits_at_20": 20,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.9255681968458628,
+          "roc_auc": 0.9074152263867503,
+          "hits_at_20": 20,
+          "dropped_from_validation": 18
+        }
+      },
+      "cv_average_precision": 0.9222816427675744,
+      "best_params": {
+        "model__C": 0.3
+      },
+      "n_features": 52,
+      "fit_seconds": 17.2
+    },
+    "logreg_no_absolute": {
+      "average_precision": 0.918496020679598,
+      "roc_auc": 0.8983056505673811,
+      "precision_at_20": 1.0,
+      "hits_at_20": 20,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.7763000000000001,
+      "scenario_p05": 0.65,
+      "scenario_p95": 0.9,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.9340496915124229,
+        "Cell-Multi": 0.968210667833917,
+        "Cracking": 0.9804130788798655,
+        "Diode": 0.9414991776824868,
+        "Diode-Multi": 0.8962195383405989,
+        "Hot-Spot": 0.7842021010505252,
+        "Hot-Spot-Multi": 0.9491582525956855,
+        "Offline-Module": 0.6896588538171524,
+        "Shadowing": 0.7434315243746276,
+        "Soiling": 0.9638233751021852,
+        "Vegetation": 0.9213521133655513
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.918496020679598,
+          "roc_auc": 0.8983056505673811,
+          "hits_at_20": 20,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.9185495612888044,
+          "roc_auc": 0.8979543031076338,
+          "hits_at_20": 20,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.9185706311247297,
+          "roc_auc": 0.8976136315569916,
+          "hits_at_20": 20,
+          "dropped_from_validation": 18
+        }
+      },
+      "cv_average_precision": 0.9154147162361813,
+      "best_params": {
+        "model__C": 0.3
+      },
+      "n_features": 47,
+      "fit_seconds": 8.0
+    },
+    "hgb_all": {
+      "average_precision": 0.9634470466936644,
+      "roc_auc": 0.9561343642217496,
+      "precision_at_20": 1.0,
+      "hits_at_20": 20,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.8857999999999999,
+      "scenario_p05": 0.75,
+      "scenario_p95": 1.0,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.9679506419876603,
+        "Cell-Multi": 0.9763729521010506,
+        "Cracking": 0.9901307036496972,
+        "Diode": 0.9806809759394747,
+        "Diode-Multi": 0.9313228042592725,
+        "Hot-Spot": 0.922311155577789,
+        "Hot-Spot-Multi": 0.9657277618401037,
+        "Offline-Module": 0.8783141570785394,
+        "Shadowing": 0.9079300415758118,
+        "Soiling": 0.9850901060286241,
+        "Vegetation": 0.9573471751166103
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.9634470466936644,
+          "roc_auc": 0.9561343642217496,
+          "hits_at_20": 20,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.9634502225328602,
+          "roc_auc": 0.9559241659533858,
+          "hits_at_20": 20,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.9634506957458931,
+          "roc_auc": 0.9557479446614388,
+          "hits_at_20": 20,
+          "dropped_from_validation": 18
+        }
+      },
+      "cv_average_precision": 0.9601918233770551,
+      "best_params": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_iter": 800,
+        "max_leaf_nodes": 63
+      },
+      "n_features": 52,
+      "fit_seconds": 176.0
+    },
+    "hgb_no_absolute": {
+      "average_precision": 0.9532409233914719,
+      "roc_auc": 0.9421210856306226,
+      "precision_at_20": 1.0,
+      "hits_at_20": 20,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.8933999999999999,
+      "scenario_p05": 0.75,
+      "scenario_p95": 1.0,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.9521027180256794,
+        "Cell-Multi": 0.9775786330665333,
+        "Cracking": 0.9855858780454057,
+        "Diode": 0.9761502824991091,
+        "Diode-Multi": 0.925305509897806,
+        "Hot-Spot": 0.8709954977488744,
+        "Hot-Spot-Multi": 0.9539769884942471,
+        "Offline-Module": 0.8415640747202869,
+        "Shadowing": 0.8770342108853469,
+        "Soiling": 0.9811369099183739,
+        "Vegetation": 0.9448501008914243
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.9532409233914719,
+          "roc_auc": 0.9421210856306226,
+          "hits_at_20": 20,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.9532442557798413,
+          "roc_auc": 0.9418421993316477,
+          "hits_at_20": 20,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.9532462868802276,
+          "roc_auc": 0.9416149354644335,
+          "hits_at_20": 20,
+          "dropped_from_validation": 18
+        }
+      },
+      "cv_average_precision": 0.9527081114565433,
+      "best_params": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_iter": 800,
+        "max_leaf_nodes": 63
+      },
+      "n_features": 47,
+      "fit_seconds": 130.4
+    },
+    "reference: random": {
+      "average_precision": 0.5064340397169764,
+      "roc_auc": 0.5085746586288629,
+      "precision_at_20": 0.45,
+      "hits_at_20": 9,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.0235,
+      "scenario_p05": 0.0,
+      "scenario_p95": 0.1,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.5072896448224111,
+        "Cell-Multi": 0.48865252938969483,
+        "Cracking": 0.5143263120922162,
+        "Diode": 0.5024602602304498,
+        "Diode-Multi": 0.5417280068605732,
+        "Hot-Spot": 0.49695847923961983,
+        "Hot-Spot-Multi": 0.51242968422987,
+        "Offline-Module": 0.49212411083590574,
+        "Shadowing": 0.5222132597399177,
+        "Soiling": 0.5068021815785941,
+        "Vegetation": 0.52533453270978
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.5064340397169764,
+          "roc_auc": 0.5085746586288629,
+          "hits_at_20": 9,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.5079021161294408,
+          "roc_auc": 0.508547386945309,
+          "hits_at_20": 9,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.5096578730598822,
+          "roc_auc": 0.5094010257506523,
+          "hits_at_20": 9,
+          "dropped_from_validation": 18
+        }
+      }
+    },
+    "reference: contrast_p95": {
+      "average_precision": 0.7908942147216192,
+      "roc_auc": 0.7657352258668221,
+      "precision_at_20": 1.0,
+      "hits_at_20": 20,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.47079999999999994,
+      "scenario_p05": 0.3,
+      "scenario_p95": 0.6,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.6797718859429716,
+        "Cell-Multi": 0.855402310530265,
+        "Cracking": 0.9513134226687812,
+        "Diode": 0.9225281537089615,
+        "Diode-Multi": 0.7653898377760309,
+        "Hot-Spot": 0.6837268634317158,
+        "Hot-Spot-Multi": 0.824039570805811,
+        "Offline-Module": 0.6269628716797424,
+        "Shadowing": 0.6629463056887295,
+        "Soiling": 0.7756317182981735,
+        "Vegetation": 0.6819525970936539
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.7908942147216192,
+          "roc_auc": 0.7657352258668221,
+          "hits_at_20": 20,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.7910112275631642,
+          "roc_auc": 0.7648610256561617,
+          "hits_at_20": 20,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.7912720256431951,
+          "roc_auc": 0.7644534771245043,
+          "hits_at_20": 20,
+          "dropped_from_validation": 18
+        }
+      }
+    },
+    "reference: contrast_max": {
+      "average_precision": 0.8757469634418231,
+      "roc_auc": 0.8529248317083779,
+      "precision_at_20": 1.0,
+      "hits_at_20": 20,
+      "k": 20,
+      "anomaly_fraction": 0.499248496993988,
+      "n": 3992,
+      "scenario_2pct_precision_at_20": 0.709,
+      "scenario_p05": 0.6,
+      "scenario_p95": 0.8,
+      "scenario_anomalies_per_pool": 41,
+      "auc_by_label_vs_normal": {
+        "Cell": 0.8920333500083376,
+        "Cell-Multi": 0.9508259989369686,
+        "Cracking": 0.9758882100624781,
+        "Diode": 0.9139753823399994,
+        "Diode-Multi": 0.7861716572572001,
+        "Hot-Spot": 0.74032016008004,
+        "Hot-Spot-Multi": 0.8455758491490643,
+        "Offline-Module": 0.6318143828011566,
+        "Shadowing": 0.6896869487375266,
+        "Soiling": 0.9293671225856831,
+        "Vegetation": 0.83601892689464
+      },
+      "cohorts": {
+        "primary": {
+          "n": 3992,
+          "n_anomaly": 1993,
+          "average_precision": 0.8757469634418231,
+          "roc_auc": 0.8529248317083779,
+          "hits_at_20": 20,
+          "dropped_from_validation": 0
+        },
+        "omit_uncertain": {
+          "n": 3982,
+          "n_anomaly": 1993,
+          "average_precision": 0.8757946705686663,
+          "roc_auc": 0.8523226213819761,
+          "hits_at_20": 20,
+          "dropped_from_validation": 10
+        },
+        "omit_uncertain_and_unreviewed": {
+          "n": 3974,
+          "n_anomaly": 1993,
+          "average_precision": 0.8759090251348096,
+          "roc_auc": 0.8520027060891819,
+          "hits_at_20": 20,
+          "dropped_from_validation": 18
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "created_utc": "2026-12-11T13:51:38+00:00"
+}
